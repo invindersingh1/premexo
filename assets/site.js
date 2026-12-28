@@ -50,7 +50,7 @@ if(!f.checkValidity()){show(ok.getAttribute('data-req'),false);f.reportValidity&
 if(document.getElementById('f-hp').value)return;
 var g=function(i){return document.getElementById(i).value.trim()};
 var data={nome:g('f-name'),azienda:g('f-co'),email:g('f-mail'),telefono:g('f-tel'),macchina:g('f-brand'),servizio:g('f-svc'),messaggio:g('f-msg'),pagina:location.href,
-_subject:'Nuova richiesta dal sito – '+g('f-svc')+' – '+g('f-name'),_template:'table',_captcha:'false'};
+access_key:f.getAttribute('data-key'),subject:'Nuova richiesta dal sito – '+g('f-svc')+' – '+g('f-name'),from_name:'Sito Premexo',botcheck:false};
 var label=btn.textContent;btn.disabled=true;btn.textContent=btn.getAttribute('data-send');
 var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){ac&&ac.abort()},20000);
 fetch(f.getAttribute('data-end'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ac?ac.signal:undefined})
