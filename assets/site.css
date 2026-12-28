@@ -43,6 +43,9 @@ header .brand{display:block;flex:none}header .lgb{height:44px;width:auto;display
 #cmm .qz{animation:qz 9s ease-in-out infinite}
 #cmm .hit{animation:hit 9s infinite;opacity:0}
 #cmm .scan{animation:scan 9s infinite;opacity:0}
+@keyframes by{0%,22%{transform:translate(0,0)}30%,50%{transform:translate(14px,12px)}62%,90%{transform:translate(-8px,-7px)}100%{transform:translate(0,0)}}
+#cmm .by{animation:by 9s ease-in-out infinite}
+
 @keyframes cx{0%,22%{transform:translateX(0)}30%,50%{transform:translateX(60px)}62%,90%{transform:translateX(-50px)}100%{transform:translateX(0)}}
 @keyframes qz{0%,8%{transform:translateY(-50px)}14%,18%{transform:translateY(10px)}22%,30%{transform:translateY(-50px)}36%,44%{transform:translateY(10px)}50%,62%{transform:translateY(-50px)}70%,84%{transform:translateY(10px)}90%,100%{transform:translateY(-50px)}}
 @keyframes hit{0%,13%{opacity:0}14%,18%{opacity:1}19%,35%{opacity:0}36%,44%{opacity:1}45%,69%{opacity:0}70%,84%{opacity:1}85%,100%{opacity:0}}
