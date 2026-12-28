@@ -1,3 +1,3 @@
-# Premexo – prototipo sito
+# Premexo – sito web
 
-Sito bilingue (IT/EN) di Premexo, assistenza macchine di misura a coordinate.
+Sito statico IT/EN generato da gen.py. Anteprima: noindex. Al lancio: `python3 gen.py live` (aggiunge CNAME www.premexo.it e apre l indicizzazione).
