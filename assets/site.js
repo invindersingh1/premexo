@@ -43,7 +43,19 @@ lgs.innerHTML=L.map(function(l,i){return '<div class="lgc'+(i==1?' ch':'')+'"><d
 var nav=document.getElementById('nav'),mb=document.getElementById('mb');
 if(mb)mb.onclick=function(){var o=nav.classList.toggle('o');mb.setAttribute('aria-expanded',o)};
 var f=document.getElementById('f');
-if(f)f.addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim()};var br=document.getElementById('f-brand'),sv=document.getElementById('f-svc');
-var body='Nome / Name: '+g('f-name')+'\nAzienda / Company: '+g('f-co')+'\nE-mail: '+g('f-mail')+'\nTel: '+g('f-tel')+'\nMarca / Brand: '+br.value+'\nServizio / Service: '+sv.value+'\n\n'+g('f-msg');
-document.getElementById('ok').style.display='block';location.href='mailto:'+f.getAttribute('data-mail')+'?subject='+encodeURIComponent('Richiesta assistenza – '+sv.value)+'&body='+encodeURIComponent(body);f.reset();});
+if(f)f.addEventListener('submit',function(e){e.preventDefault();
+var ok=document.getElementById('ok'),btn=document.getElementById('f-btn');
+var show=function(m,good){ok.textContent=m;ok.className=good?'good':'bad';ok.style.display='block'};
+if(!f.checkValidity()){show(ok.getAttribute('data-req'),false);f.reportValidity&&f.reportValidity();return}
+if(document.getElementById('f-hp').value)return;
+var g=function(i){return document.getElementById(i).value.trim()};
+var data={nome:g('f-name'),azienda:g('f-co'),email:g('f-mail'),telefono:g('f-tel'),macchina:g('f-brand'),servizio:g('f-svc'),messaggio:g('f-msg'),pagina:location.href,
+_subject:'Nuova richiesta dal sito – '+g('f-svc')+' – '+g('f-name'),_template:'table',_captcha:'false'};
+var label=btn.textContent;btn.disabled=true;btn.textContent=btn.getAttribute('data-send');
+fetch(f.getAttribute('data-end'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+.then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success==='false'||j.success===false)throw 0})})
+.then(function(){show(ok.getAttribute('data-ok'),true);f.reset()})
+.catch(function(){show(ok.getAttribute('data-err'),false)})
+.then(function(){btn.disabled=false;btn.textContent=label});
+});
 })();

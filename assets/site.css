@@ -200,3 +200,5 @@ footer .leg{grid-column:1/-1;border-top:1px solid #23272c;padding-top:18px;font-
 .box .zone span{color:#c9ced4;border-color:#3a3f45}
 
 .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.types>div{background:var(--card);border-radius:10px;overflow:hidden}.types .im{background:linear-gradient(160deg,#22272c,#0f1113);aspect-ratio:16/9}.types .im svg{width:100%;height:100%;display:block}.types h3{margin:16px 20px 6px}.types p{margin:0 20px 20px;color:var(--mut);font-size:15px}
+
+#ok.good{background:#1f8a4c;color:#fff}#ok.bad{background:#b3261e;color:#fff}.chk1{display:flex;gap:10px;align-items:flex-start;font-weight:500}.chk1 input{min-height:auto;width:20px;height:20px;margin-top:3px;flex:none}#f-btn[disabled]{opacity:.6;cursor:wait}
