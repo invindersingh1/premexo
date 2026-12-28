@@ -52,8 +52,9 @@ var g=function(i){return document.getElementById(i).value.trim()};
 var data={nome:g('f-name'),azienda:g('f-co'),email:g('f-mail'),telefono:g('f-tel'),macchina:g('f-brand'),servizio:g('f-svc'),messaggio:g('f-msg'),pagina:location.href,
 _subject:'Nuova richiesta dal sito – '+g('f-svc')+' – '+g('f-name'),_template:'table',_captcha:'false'};
 var label=btn.textContent;btn.disabled=true;btn.textContent=btn.getAttribute('data-send');
-fetch(f.getAttribute('data-end'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-.then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success==='false'||j.success===false)throw 0})})
+var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){ac&&ac.abort()},20000);
+fetch(f.getAttribute('data-end'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ac?ac.signal:undefined})
+.then(function(r){clearTimeout(tm);return r.json().catch(function(){return {}}).then(function(j){var m=String(j.message||'');if(/activat/i.test(m))return;if(!r.ok||j.success==='false'||j.success===false)throw 0})})
 .then(function(){show(ok.getAttribute('data-ok'),true);f.reset()})
 .catch(function(){show(ok.getAttribute('data-err'),false)})
 .then(function(){btn.disabled=false;btn.textContent=label});
