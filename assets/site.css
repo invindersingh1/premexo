@@ -1,3 +1,7 @@
+@font-face{font-family:Manrope;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-400.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-600.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-700.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/manrope-800.woff2) format('woff2')}
 
 :root{color-scheme:light dark;--y:#ffcc00;--yd:#e6b800;--k:#0f1113;--k2:#1a1d21;--bg:light-dark(#fff,#0f1113);--ink:light-dark(#0f1113,#eef0f2);--mut:light-dark(#4a5058,#a9b0b8);--line:light-dark(#e3e5e8,#2a2e33);--card:light-dark(#f3f4f5,#1a1d21)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
