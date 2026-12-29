@@ -16,7 +16,7 @@
     ['Posta info@', 'info@premexo.it – informazioni generali', 'https://webmail.aruba.it', 'info@premexo.it'],
     ['Posta assistenza@', 'assistenza@premexo.it – richieste di intervento', 'https://webmail.aruba.it', 'assistenza@premexo.it'],
     ['Posta amministrazione@', 'amministrazione@premexo.it – fatture e pagamenti', 'https://webmail.aruba.it', 'amministrazione@premexo.it'],
-    ['Gestionale Premexo', 'Offerte, anagrafiche, posizioni', 'https://claude.ai/artifact/3taUSg7PbxZCwNTHo6wDMA'],
+    ['Gestionale Premexo', 'Offerte, rapporti di intervento, anagrafiche', 'https://gestionale-premexo.netlify.app'],
     ['Scheda Google', 'Google Business Profile (account info@premexo.it)', 'https://business.google.com'],
     ['Search Console', 'Indicizzazione del sito su Google', 'https://search.google.com/search-console?resource_id=sc-domain%3Apremexo.it'],
     ['Web3Forms', 'Modulo contatti del sito', 'https://app.web3forms.com'],
