@@ -2,4 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /proposta/
 Disallow: /en/proposal/
+Disallow: /area-riservata/
+Disallow: /en/reserved-area/
 Sitemap: https://www.premexo.it/sitemap.xml
