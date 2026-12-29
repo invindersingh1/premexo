@@ -13,7 +13,9 @@
   let mode = (hashType === 'invite' || hashType === 'recovery') ? 'setpw' : null;
 
   const LINKS = [
-    ['Webmail Aruba', 'Posta di info@, assistenza@, amministrazione@', 'https://webmail.aruba.it'],
+    ['Posta info@', 'info@premexo.it – informazioni generali', 'https://webmail.aruba.it', 'info@premexo.it'],
+    ['Posta assistenza@', 'assistenza@premexo.it – richieste di intervento', 'https://webmail.aruba.it', 'assistenza@premexo.it'],
+    ['Posta amministrazione@', 'amministrazione@premexo.it – fatture e pagamenti', 'https://webmail.aruba.it', 'amministrazione@premexo.it'],
     ['Gestionale Premexo', 'Offerte, anagrafiche, posizioni', 'https://claude.ai/artifact/3taUSg7PbxZCwNTHo6wDMA'],
     ['Scheda Google', 'Google Business Profile (account info@premexo.it)', 'https://business.google.com'],
     ['Search Console', 'Indicizzazione del sito su Google', 'https://search.google.com/search-console?resource_id=sc-domain%3Apremexo.it'],
@@ -71,10 +73,11 @@
     const { data: prof } = await sb.from('profiles').select('nome,ruolo').eq('id', user.id).maybeSingle();
     const admin = prof?.ruolo === 'admin';
     root.innerHTML = `<div class="arhead"><div><small>${admin ? 'Amministratore' : 'Tecnico'}</small><h2>Benvenuto${prof?.nome ? ', ' + esc(prof.nome) : ''}</h2><p>${esc(user.email)}</p></div><button class="btn" id="ar-out">Esci</button></div>
-${admin ? `<h3>Accesso rapido</h3><div class="arlinks">${LINKS.map(([t, d, h]) => `<a href="${h}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}</div>` : ''}
+${admin ? `<h3>Accesso rapido</h3><div class="arlinks">${LINKS.map(([t, d, h, m]) => `<a href="${h}" target="_blank" rel="noopener"${m ? ` data-mail="${m}"` : ''}><b>${esc(t)}</b><span>${esc(d)}</span>${m ? '<em>Clic: si apre la webmail e l\'indirizzo viene copiato</em>' : ''}</a>`).join('')}</div>` : ''}
 <h3>Documenti di lavoro</h3>
 ${admin ? `<form id="arup" class="arup"><input type="file" id="ar-f" multiple><input id="ar-dir" placeholder="Cartella (facoltativa, es. Manuali)"><button class="btn p" type="submit">Carica</button></form>` : ''}
 <div id="ardocs"><p class="arnote">Caricamento…</p></div><p id="arm" class="arm" role="status"></p>`;
+    root.querySelectorAll('[data-mail]').forEach(a => a.addEventListener('click', () => { try { navigator.clipboard.writeText(a.dataset.mail); msg('Indirizzo ' + a.dataset.mail + ' copiato: incollatelo nella pagina di accesso della webmail.', true); } catch (e) {} }));
     $('#ar-out').onclick = async () => { await sb.auth.signOut(); show(); };
     if (admin) $('#arup').onsubmit = async e => {
       e.preventDefault(); const files = [...$('#ar-f').files]; if (!files.length) return msg('Scegliete almeno un file.');
